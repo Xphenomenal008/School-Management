@@ -27,13 +27,15 @@ router.post('/addSchool', async (req, res) => {
 // List all schools
 router.get('/listSchools', async (req, res) => {
   try {
-    const { latitude, longitude } = req.query;
+    let { latitude, longitude } = req.query;
 
     let query = "SELECT * FROM schoolss";
     let params = [];
 
-    // If lat/long given → calculate distance using Haversine formula
     if (latitude && longitude) {
+      latitude = parseFloat(latitude);
+      longitude = parseFloat(longitude);
+
       query = `
         SELECT *, 
         (6371 * acos(
@@ -41,14 +43,14 @@ router.get('/listSchools', async (req, res) => {
           cos(radians(longitude) - radians(?)) +
           sin(radians(?)) * sin(radians(latitude))
         )) AS distance
-        FROM schools
+        FROM schoolss
         ORDER BY distance ASC
       `;
       params = [latitude, longitude, latitude];
     }
 
     const [rows] = await db.query(query, params);
-    res.json(rows);
+    res.json(rows || []);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Server error" });
