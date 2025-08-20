@@ -12,7 +12,7 @@ router.post('/addSchool', async (req, res) => {
     }
 
     const [result] = await db.query(
-      "INSERT INTO schools (name, address, latitude, longitude) VALUES (?, ?, ?, ?)",
+      "INSERT INTO schoolss (name, address, latitude, longitude) VALUES (?, ?, ?, ?)",
       [name, address, latitude, longitude]
     );
 
@@ -29,7 +29,7 @@ router.get('/listSchools', async (req, res) => {
   try {
     const { latitude, longitude } = req.query;
 
-    let query = "SELECT * FROM schools";
+    let query = "SELECT * FROM schoolss";
     let params = [];
 
     // If lat/long given → calculate distance using Haversine formula
